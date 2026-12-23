@@ -1,0 +1,13 @@
+{
+  "name": "monopoly-sai-gon",
+  "version": "1.0.0",
+  "description": "Cờ tỷ phú phiên bản Sài Gòn: chơi với máy, ghép trận hoặc mời bạn bè",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": { "express": "^5.1.0", "pg": "^8.13.0", "ws": "^8.18.0" }
+}

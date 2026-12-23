@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d6b47">
+  <title>Monopoly Sài Gòn</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b47'/><rect x='6' y='6' width='20' height='20' rx='4' fill='white'/><circle cx='11' cy='11' r='2.5' fill='%23c62828'/><circle cx='16' cy='16' r='2.5' fill='%23c62828'/><circle cx='21' cy='21' r='2.5' fill='%23c62828'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="net" class="net" hidden>Mất kết nối, đang kết nối lại…</div>
+
+  <main id="home" class="screen" hidden>
+    <h1>MONOPOLY <span>SÀI GÒN</span></h1>
+
+    <section id="profile" class="panel" hidden>
+      <label for="name">Tên hiển thị</label>
+      <input id="name" maxlength="16" autocomplete="nickname" placeholder="Ví dụ: Tư Đờn">
+      <p class="label">Chọn quân cờ</p>
+      <div id="avatars" class="avatars"></div>
+      <button id="saveProfile" class="btn primary">Vào chơi</button>
+    </section>
+
+    <section id="menu" hidden>
+      <div class="panel me"><span id="meBadge"></span><button id="editProfile" class="btn small">Đổi tên, quân cờ</button></div>
+      <div class="panel">
+        <h2>Chơi với máy</h2>
+        <div id="botRows"></div>
+        <div class="row">
+          <button id="addBotRow" class="btn small">Thêm đối thủ</button>
+          <button id="startSolo" class="btn primary">Bắt đầu</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Ghép trận người lạ</h2>
+        <div class="row">
+          <select id="queueSize" aria-label="Số người mỗi trận"><option value="2">2 người</option><option value="3">3 người</option><option value="4">4 người</option></select>
+          <button id="queue" class="btn primary">Tìm trận</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Chơi với bạn bè</h2>
+        <div class="row"><button id="createRoom" class="btn primary">Tạo phòng riêng</button></div>
+        <div class="row">
+          <input id="code" maxlength="6" placeholder="Mã phòng" autocapitalize="characters" aria-label="Mã phòng">
+          <button id="join" class="btn">Vào phòng</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="searching" class="panel" hidden>
+      <div class="spinner"></div>
+      <p id="searchText"></p>
+      <button id="cancelQueue" class="btn">Hủy tìm trận</button>
+    </section>
+
+    <section id="lobby" class="panel" hidden>
+      <h2>Phòng <span id="lobbyCode" class="code"></span></h2>
+      <div class="row"><input id="inviteLink" readonly aria-label="Liên kết mời"><button id="copyLink" class="btn">Chép liên kết</button></div>
+      <ul id="members"></ul>
+      <div id="hostBotRow" class="row"></div>
+      <div class="row">
+        <button id="leaveLobby" class="btn">Rời phòng</button>
+        <button id="startRoom" class="btn primary">Bắt đầu trận</button>
+      </div>
+      <p id="lobbyHint" class="hint"></p>
+    </section>
+  </main>
+
+  <main id="game" hidden>
+    <header>
+      <strong>Monopoly Sài Gòn</strong>
+      <span id="roomTag"></span>
+      <button id="zoom" class="btn small">Phóng to</button>
+      <button id="quit" class="btn small">Thoát</button>
+    </header>
+    <div class="layout">
+      <div class="boardWrap">
+        <div id="board">
+          <div id="center">
+            <div id="turnText"></div>
+            <div id="dice"><div class="die"></div><div class="die"></div></div>
+            <div id="power" hidden><i></i></div>
+            <button id="hold" hidden></button>
+            <div id="actions"></div>
+            <div id="lastLog"></div>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div id="players"></div>
+        <div id="assets" class="panel"></div>
+        <div id="trades"></div>
+        <details class="panel" open><summary>Nhật ký</summary><ul id="log"></ul></details>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
